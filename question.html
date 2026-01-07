@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>请回答问题</title>
+    <style>
+        body { text-align: center; font-family: sans-serif; padding: 40px; }
+        input { padding: 10px; margin: 20px; font-size: 16px; }
+        button { padding: 10px 20px; font-size: 16px; background-color: #4CAF50; color: white; border: none; cursor: pointer; }
+        #hint { margin-top: 20px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>🕵️‍♀️ 请回答：女主人的名字叫什么？</h1>
+    <input type="text" id="answer" placeholder="输入答案">
+    <button onclick="checkAnswer()">提交答案</button>
+    <p id="hint"></p>question.html
+
+    <script>
+        // !!!!!! 在这里设置正确答案 !!!!!!
+        const correctAnswer = "罗丽君"; // 你可以将“安娜”改成任何你想要的答案，例如“小红”、“Lisa”等
+
+        function checkAnswer() {
+            const userAnswer = document.getElementById('answer').value.trim();
+            const hint = document.getElementById('hint');
+
+            if (userAnswer === correctAnswer) {
+                hint.innerHTML = "✅ 回答正确！即将进入秘密页面...";
+                hint.style.color = 'green';
+                // 等待1.5秒后跳转到成功页面
+                setTimeout(function() {
+                    window.location.href = "success.html"; // 跳转到成功页
+                }, 1500);
+            } else {
+                hint.innerHTML = "❌ 答案不对哦，再想想看。";
+                hint.style.color = 'red';
+                // 等待2秒后跳转到错误提示页
+                setTimeout(function() {
+                    window.location.href = "wrong.html"; // 跳转到错误页
+                }, 2000);
+            }
+        }
+
+        // 让输入框支持按回车键提交
+        document.getElementById('answer').addEventListener('keyup', function(event) {
+            if (event.key === 'Enter') {
+                checkAnswer();
+            }
+        });
+    </script>
+</body>
+</html>
